@@ -302,7 +302,7 @@
 - 本地 UI 测试 `tests/ui.mjs`（Playwright + axe）：26/26 通过（新增时间线 / 关系网 / 角色卡 / 场景卡 / 规则网格 / 键盘页签 / reduced-motion 断言）
 - 线上 UI 测试（同一脚本跑 https://wulinjun007.github.io/chat-01-echo-era-ip-bible/ ，15:20）：15/15 通过
 - 含 axe WCAG A/AA 0 违规、390px 宽无横向溢出、无脚本报错
-- V0.2 改版后复测（2026-12-18）：核心单测 15/15、本地 UI 26/26、axe 0 违规、390px 无溢出
+- V0.2 改版后复测（2026-12-18）：核心单测 15/15、本地 UI 26/26、线上 UI 26/26（00:30）、axe 0 违规、390px 无溢出；Pages 11 个路径 curl HEAD 全部 200
 
 ## Top 3 试跑
 - t1 TiddlyWiki：ok=true（20 个 tiddler，单文件 2,669 KB，派系过滤返回 5 人）

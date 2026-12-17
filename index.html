@@ -1459,7 +1459,7 @@
     <header class="sec-head reveal">
       <div class="sec-eyebrow"><span class="sec-num">10</span><span class="sec-label">VERIFY · 验证</span></div>
       <h2>验证</h2>
-      <p class="sec-lead">时间均为上海时间（2026-12-17）。本节在每次改版后更新，旧记录保留在下方。</p>
+      <p class="sec-lead">时间均为上海时间（2026-12-17 至 12-18）。本节在每次改版后更新，旧记录保留在下方。</p>
     </header>
     <h3 class="sub-h reveal">本次改版（V0.2 · Apple 风格重塑）</h3>
     <div class="verify-tiles">
@@ -1471,7 +1471,8 @@
     <ul class="verify-list reveal">
       <li><b>核心单测</b> <code>node tests/core.test.js</code>：15/15 通过（种子 0 矛盾、规模 20/30/100/10、含错示例逐条命中 6 类规则、版本判级三种情况、四种改编导出、导出按时间排序、无个人信息）。</li>
       <li><b>UI 测试</b> <code>tests/ui.mjs</code>（Playwright + axe）：26/26 通过；新增断言：时间线 100 个事件 / 11 条泳道 / 主线筛选、关系网 17 节点 / 12 条边 / 悬停高亮、角色卡 20 张与派系筛选、场景卡 30 张（3 闲置 / 1 已毁）、规则网格同步、方向键切换页签、减少动态偏好。</li>
-      <li><b>动效与可访问性</b>：减少动态偏好下无位移动画；键盘 Tab 可切换页签；axe WCAG A/AA 0 违规；390px 无页面级横向溢出。</li>
+      <li><b>线上 UI 测试</b>（同一脚本跑 https://wulinjun007.github.io/chat-01-echo-era-ip-bible/ ，2026-12-18 00:30）：26/26 通过；axe WCAG A/AA 0 违规、390px 无溢出、无脚本报错。</li>
+      <li><b>动效与可访问性</b>：减少动态偏好下无位移动画；键盘方向键可切换页签；axe WCAG A/AA 0 违规；390px 无页面级横向溢出。</li>
       <li><b>本地截图</b>：1440px 与 390px 全页截图逐节人工检查（见 <code>screenshots/</code>）。</li>
     </ul>
     <h3 class="sub-h reveal">V0.1.0 记录（改版前，保留）</h3>
@@ -1508,7 +1509,7 @@
     <ul class="verify-list reveal">
       <li>Pages 只从 gh-pages 分支提供，未使用 Actions；gh-pages 根目录有 .nojekyll</li>
       <li>assets/img-data.js 289 KB（第 5 轮压缩后保持不变）</li>
-      <li>V0.1.0 首次提交 d0a2173（main 与 gh-pages 相同）；本次改版提交见 GitHub 历史</li>
+      <li>V0.1.0 首次提交 d0a2173；V0.2 改版提交 49e36ea（main 与 gh-pages 同步，Pages legacy 构建），随后补充本节线上复测记录</li>
     </ul>
   </div>
 </section>

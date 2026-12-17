@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="三分支流程图：正常、超时、人工退回"><rect width="980" height="400" fill="#1b1110"/><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ecdfc8"/></marker></defs><rect x="20" y="160" width="170" height="80" fill="#2c1d1b" stroke="#ecdfc8" stroke-width="2"/><text x="105.0" y="196.0" font-size="18" font-weight="700" text-anchor="middle" fill="#ecdfc8">写入/修改设定</text><text x="105.0" y="218.0" font-size="12" text-anchor="middle" fill="#b5a48a">新增事件、改角色、导入 JSON</text><rect x="240" y="160" width="180" height="80" fill="#2c1d1b" stroke="#ecdfc8" stroke-width="2"/><text x="330.0" y="196.0" font-size="18" font-weight="700" text-anchor="middle" fill="#ecdfc8">跑 8 类规则</text><text x="330.0" y="218.0" font-size="12" text-anchor="middle" fill="#b5a48a">R1–R9 全量检查</text><path d="M190,200 L236,200" stroke="#ecdfc8" stroke-width="2" marker-end="url(#m)"/><path d="M420,200 L560,80" stroke="#ecdfc8" stroke-width="2" marker-end="url(#m)"/><text x="470" y="134.0" font-size="13" font-weight="700" fill="#c49a45">正常</text><rect x="565" y="40" width="390" height="80" fill="#c49a45" stroke="#ecdfc8" stroke-width="2"/><text x="760.0" y="76.0" font-size="18" font-weight="700" text-anchor="middle" fill="#1b1110">0 处矛盾 → 存为基线</text><text x="760.0" y="98.0" font-size="12" text-anchor="middle" fill="#1b1110">按改动类型自动升版本号，生成版本记录</text><path d="M420,200 L560,200" stroke="#ecdfc8" stroke-width="2" marker-end="url(#m)"/><text x="470" y="194.0" font-size="13" font-weight="700" fill="#c49a45">超时</text><rect x="565" y="160" width="390" height="80" fill="#2c1d1b" stroke="#ecdfc8" stroke-width="2"/><text x="760.0" y="196.0" font-size="18" font-weight="700" text-anchor="middle" fill="#ecdfc8">检查超过 2 秒（建议值）</text><text x="760.0" y="218.0" font-size="12" text-anchor="middle" fill="#b5a48a">只跑本次改动涉及的事件，标「部分检查」，下次全量补跑</text><path d="M420,200 L560,320" stroke="#ecdfc8" stroke-width="2" marker-end="url(#m)"/><text x="470" y="254.0" font-size="13" font-weight="700" fill="#c49a45">人工退回</text><rect x="565" y="280" width="390" height="80" fill="#2c1d1b" stroke="#ecdfc8" stroke-width="2"/><text x="760.0" y="316.0" font-size="18" font-weight="700" text-anchor="middle" fill="#ecdfc8">改了既定设定 / 软设定冲突</text><text x="760.0" y="338.0" font-size="12" text-anchor="middle" fill="#b5a48a">升主版本，退回作者确认；下游改编稿列入复核清单</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" role="img" aria-label="三分支流程：写入设定后进入规则检查，分为正常、超时、人工退回三条去向">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14141c"/><stop offset="1" stop-color="#0a0a0f"/></linearGradient>
+  <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8e8e9a"/></marker>
+</defs>
+<rect width="1000" height="430" rx="26" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="999" height="429" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+<text x="36" y="42" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#8e8e9a" letter-spacing="1.5">BRANCH FLOW · 写入后的三条去向</text>
+<text x="36" y="416" font-size="11.5" fill="#8e8e9a">超时阈值 2 秒为建议值 · 三条去向都会写入版本记录</text>
+<rect x="36" y="176" width="186" height="80" rx="18" fill="#ffffff" fill-opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+<text x="129" y="208" text-anchor="middle" font-size="16.5" font-weight="700" fill="#f5f5f7">写入 / 修改设定</text>
+<text x="129" y="232" text-anchor="middle" font-size="11.5" fill="#8e8e9a">新增事件、改角色、导入 JSON</text>
+<rect x="286" y="176" width="176" height="80" rx="18" fill="#ffffff" fill-opacity=".045" stroke="#ffb84d" stroke-opacity=".45"/>
+<text x="374" y="208" text-anchor="middle" font-size="16.5" font-weight="700" fill="#ffd88a">跑 8 类规则</text>
+<text x="374" y="232" text-anchor="middle" font-size="11.5" fill="#8e8e9a">R1–R9 全量检查</text>
+<path d="M222 216H280" stroke="#8e8e9a" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M462 216C500 216 500 74 530 74" stroke="#30d158" stroke-opacity=".6" stroke-width="1.6" fill="none"/>
+<path d="M462 216H524" stroke="#ff9f0a" stroke-opacity=".6" stroke-width="1.6" fill="none"/>
+<path d="M462 216C500 216 500 358 530 358" stroke="#ff5d55" stroke-opacity=".6" stroke-width="1.6" fill="none"/>
+<circle cx="530" cy="74" r="3.5" fill="#30d158"/><circle cx="526" cy="216" r="3.5" fill="#ff9f0a"/><circle cx="530" cy="358" r="3.5" fill="#ff5d55"/>
+<g>
+  <rect x="548" y="30" width="416" height="88" rx="18" fill="#30d158" fill-opacity=".07" stroke="#30d158" stroke-opacity=".3"/>
+  <text x="572" y="62" font-size="16" font-weight="700" fill="#7ee787">正常</text>
+  <text x="572" y="85" font-size="12.5" fill="#d6d6de">0 处矛盾 → 存为基线</text>
+  <text x="572" y="103" font-size="11.5" fill="#8e8e9a">按改动类型自动升版本号，生成版本记录</text>
+</g>
+<g>
+  <rect x="548" y="172" width="416" height="88" rx="18" fill="#ff9f0a" fill-opacity=".07" stroke="#ff9f0a" stroke-opacity=".3"/>
+  <text x="572" y="204" font-size="16" font-weight="700" fill="#ffb84d">超时</text>
+  <text x="572" y="227" font-size="12.5" fill="#d6d6de">检查超过 2 秒（建议值）</text>
+  <text x="572" y="245" font-size="11.5" fill="#8e8e9a">只跑本次改动涉及的事件，标「部分检查」，下次全量补跑</text>
+</g>
+<g>
+  <rect x="548" y="314" width="416" height="88" rx="18" fill="#ff5d55" fill-opacity=".07" stroke="#ff5d55" stroke-opacity=".3"/>
+  <text x="572" y="346" font-size="16" font-weight="700" fill="#ff8a80">人工退回</text>
+  <text x="572" y="369" font-size="12.5" fill="#d6d6de">改了既定设定 / 软设定冲突</text>
+  <text x="572" y="387" font-size="11.5" fill="#8e8e9a">升主版本，退回作者确认；下游改编稿列入复核清单</text>
+</g>
+</svg>

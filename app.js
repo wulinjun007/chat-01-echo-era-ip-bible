@@ -5,12 +5,26 @@ function load(){ try{ var s=localStorage.getItem(KEY); if(s) return JSON.parse(s
 var D=load(), $=function(s){return document.querySelector(s);}, el=function(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){} }
-function stats(r){ var c=r.counts; $("#tw-stats").innerHTML=Object.keys(c).map(function(k){return "<span><b>"+c[k]+"</b>"+k+"</span>";}).join("")+"<span class='"+(r.errors?"bad":"good")+"'><b>"+r.errors+"</b>处矛盾</span><span><b>"+r.warns+"</b>条提醒</span>"; }
-function runCheck(){ var r=C.check(D); stats(r); var box=$("#tw-issues"); box.innerHTML="";
+
+var RULES=[["R1","生卒"],["R2","场景存续"],["R3","分身"],["R4","能力"],["R5","主线时序"],["R6","编号引用"],["R8","初遇"],["R9","闲置"]];
+
+function stats(r){ var c=r.counts, keys=[["角色","角色"],["场景","场景"],["事件","事件"],["主线","主线"],["关系","关系"]];
+  $("#tw-stats").innerHTML=keys.map(function(x){return "<span class='tstat'><i>"+x[0]+"</i><b>"+c[x[1]]+"</b></span>";}).join("")
+    +"<span class='tstat "+(r.errors?"bad":"good")+"'><i>检查</i><b>"+r.errors+"</b>处矛盾</span>"
+    +"<span class='tstat "+(r.warns?"warn":"good")+"'><i>提醒</i><b>"+r.warns+"</b>条</span>"; }
+
+function renderRuleGrid(r){ var box=$("#rule-grid"); if(!box) return;
+  var map={}; r.issues.forEach(function(i){ (map[i.rule]=map[i.rule]||[]).push(i); });
+  box.innerHTML=RULES.map(function(x){ var arr=map[x[0]]||[]; var err=0; arr.forEach(function(i){ if(i.level==="错误") err++; });
+    var warn=arr.length-err; var cls=err?"is-err":(warn?"is-warn":"is-ok");
+    var st=err?(err+" 处错误"):(warn?(warn+" 条提醒"):"通过");
+    return "<div class='rule-tile "+cls+"'><span class='rt-code'>"+x[0]+"</span><span class='rt-name'>"+x[1]+"</span><span class='rt-state'>"+st+"</span></div>"; }).join(""); }
+
+function runCheck(){ var r=C.check(D); stats(r); renderRuleGrid(r); var box=$("#tw-issues"); box.innerHTML="";
   if(!r.issues.length){ box.appendChild(el("p","ok","没有发现矛盾，也没有提醒。")); return r; }
   var names={R1:"生卒",R2:"场景存续",R3:"分身",R4:"能力",R5:"主线时序",R6:"编号引用",R8:"初遇",R9:"闲置"};
   r.issues.forEach(function(i){ var li=el("div","iss "+(i.level==="错误"?"err":"warn"));
-    li.innerHTML="<span class='tag'>"+i.rule+" "+names[i.rule]+"</span><span class='iid'>"+esc(i.id)+"</span><p>"+esc(i.msg)+"</p><p class='fix'>改法："+esc(i.fix)+"</p>"; box.appendChild(li); });
+    li.innerHTML="<div class='iss-top'><span class='tag'>"+i.rule+" "+names[i.rule]+"</span><span class='lvl'>"+(i.level==="错误"?"错误":"提醒")+"</span><span class='iid'>"+esc(i.id)+"</span></div><p>"+esc(i.msg)+"</p><p class='fix'><span>改法</span>"+esc(i.fix)+"</p>"; box.appendChild(li); });
   return r; }
 function nm(W,id){ return (W.characters[id]||W.scenes[id]||{name:id}).name; }
 function renderLib(){ var W=C.parse(D), kind=$("#lib-kind").value, q=$("#lib-q").value.trim(), rows=[], head=[];
@@ -51,7 +65,15 @@ function renderVersion(){ var base; try{ base=JSON.parse(localStorage.getItem(BK
 function setBase(){ var b=JSON.parse(JSON.stringify(D)); var d=C.diff(JSON.parse(localStorage.getItem(BKEY)||"null")||SEED,D,(D.meta||{}).version); if(d.bump!=="无变化"){ b.meta.version=d.next; D.meta.version=d.next; save(); } localStorage.setItem(BKEY,JSON.stringify(b)); renderVersion(); runCheck(); $("#ver-msg").textContent="已把当前设定存为基线 V"+b.meta.version; }
 function renderAdapt(){ $("#ad-out").value=C.adapt(D,$("#ad-line").value,$("#ad-fmt").value); }
 function dl(name,text){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); }
-function tabs(){ [].forEach.call(document.querySelectorAll(".tw-tabs button"),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll(".tw-tabs button"),function(x){x.setAttribute("aria-selected",x===b?"true":"false");}); [].forEach.call(document.querySelectorAll(".tw-pane"),function(p){p.hidden=p.id!==b.dataset.pane;}); if(b.dataset.pane==="p-ver") renderVersion(); if(b.dataset.pane==="p-raw") $("#raw").value=JSON.stringify(D,null,1); }; }); }
+function showPane(btn){ var tabs=[].slice.call(document.querySelectorAll(".tw-tabs button"));
+  tabs.forEach(function(x){ var on=x===btn; x.setAttribute("aria-selected",on?"true":"false"); x.tabIndex=on?0:-1; });
+  [].forEach.call(document.querySelectorAll(".tw-pane"),function(p){p.hidden=p.id!==btn.dataset.pane;});
+  if(btn.dataset.pane==="p-ver") renderVersion(); if(btn.dataset.pane==="p-raw") $("#raw").value=JSON.stringify(D,null,1); }
+function tabs(){ var tabs=[].slice.call(document.querySelectorAll(".tw-tabs button"));
+  tabs.forEach(function(b,i){ b.onclick=function(){ showPane(b); };
+    b.onkeydown=function(ev){ var k=ev.key, n=-1;
+      if(k==="ArrowRight") n=(i+1)%tabs.length; else if(k==="ArrowLeft") n=(i-1+tabs.length)%tabs.length; else if(k==="Home") n=0; else if(k==="End") n=tabs.length-1;
+      if(n>-1){ ev.preventDefault(); showPane(tabs[n]); tabs[n].focus(); } }; }); }
 function init(){ if(!C||!SEED) return; tabs(); fillForm(); runCheck(); renderLib(); renderAdapt();
   $("#btn-check").onclick=runCheck;
   $("#btn-bugs").onclick=function(){ D=C.withBugs(SEED); save(); fillForm(); var r=runCheck(); renderLib(); $("#chk-msg").textContent="已载入含 6 条故意写错事件（E901–E906）的示例：检查出 "+r.errors+" 处矛盾，另有主线排序提醒。"; };

@@ -88,7 +88,37 @@
 <li>怎么改：地图缩到 900px、质量 55 重新编码；规则表 R5 改为「乱序或少于 3 个事件时提醒，导出自动按时间排」</li>
 <li>怎么验证：img-data.js 体积下降（见 #verify）；页面规则表与 lib/core.js 行为一致</li>
 </ul></section>
-<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>（部署后填写）</p></section></main>
+<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>时间均为上海时间（2026-12-17）。</p>
+<h3>自动测试</h3>
+<ul>
+<li>核心单测 <code>node tests/core.test.js</code>：15/15 通过（种子 0 矛盾、规模 20/30/100/10、含错示例逐条命中 6 类规则、版本判级三种情况、四种改编导出、导出按时间排序、无个人信息）</li>
+<li>本地 UI 测试 <code>tests/ui.mjs</code>（Playwright + axe）：15/15 通过</li>
+<li>线上 UI 测试（同一脚本跑 https://wulinjun007.github.io/chat-01-echo-era-ip-bible/ ，15:20）：15/15 通过</li>
+<li>含 axe WCAG A/AA 0 违规、390px 宽无横向溢出、无脚本报错</li>
+</ul>
+<h3>Top 3 试跑</h3>
+<ul>
+<li>t1 TiddlyWiki：ok=true（20 个 tiddler，单文件 2,669 KB，派系过滤返回 5 人）</li>
+<li>t2 ajv：ok=true（20/20 通过，错误样例 4 处字段错误）</li>
+<li>t3 clingo 5.8.3：ok=true（337 条事实，冲突 r1/e901/c09 与 r2/e902/s08）</li>
+</ul>
+<h3>线上 curl HEAD（15:19）</h3>
+<div class=tw><table><tr><td>路径</td><td>状态</td></tr></table></div>
+<div class=tw><table><tr><td>/</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>report.md</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>app.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>lib/core.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>data/seed.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>assets/img-data.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/branches.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/repos/01.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>.nojekyll</td><td>200</td></tr></table></div>
+<h3>其它</h3>
+<ul>
+<li>Pages 只从 gh-pages 分支提供，未使用 Actions；gh-pages 根目录有 .nojekyll</li>
+<li>assets/img-data.js 从 386 KB 降到 289 KB（第 5 轮）</li>
+<li>首次提交 d0a2173（main 与 gh-pages 相同）；本次提交补充本节</li>
+</ul></section></main>
 <footer>对话 01 · 回响纪元 · 代码 MIT · 故事设定 © guoc vxd007，授权方式待定 · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-01-echo-era-ip-bible">GitHub</a></footer>
 <script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
 <script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>

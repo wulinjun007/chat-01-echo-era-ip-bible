@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "valid_of_20": 20,
+ "bad_record_errors": [
+  "/id must match pattern \"^C\\d{2}$\"",
+  "/born must match pattern \"^-?\\d+\\.\\d{2}$\"",
+  "/ability must be equal to one of the allowed values",
+  "/arc must NOT have fewer than 10 characters"
+ ]
+}

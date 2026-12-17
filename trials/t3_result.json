@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "facts": 337,
+ "conflicts": [
+  "conflict(r1,e901,c09)",
+  "conflict(r2,e902,s08)"
+ ],
+ "clingo": "5.8.3"
+}

@@ -1,0 +1,23 @@
+// node tests/core.test.js
+const C=require("../lib/core.js"), D=require("../data/seed.js"), fs=require("fs"), path=require("path");
+const res=[]; const t=(n,ok,info="")=>res.push({n,ok:!!ok,info});
+const r=C.check(D); t("种子数据 0 处矛盾", r.errors===0, r.errors);
+t("规模 20/30/100/10", r.counts["角色"]===20&&r.counts["场景"]===30&&r.counts["事件"]===100&&r.counts["主线"]===10, JSON.stringify(r.counts));
+const b=C.check(C.withBugs(D)), by={}; b.issues.filter(i=>i.level==="错误").forEach(i=>by[i.rule]=(by[i.rule]||0)+1);
+t("含错示例逐条命中 R1/R2/R3/R4/R6/R8", JSON.stringify(by,Object.keys(by).sort())===JSON.stringify(C.BUG_EXPECT,Object.keys(C.BUG_EXPECT).sort()), JSON.stringify(by));
+const X=JSON.parse(JSON.stringify(D)); X.events.push("E101|406.12|S27|C19|个人|博克关店前最后一次清点书架|M09");
+let d=C.diff(D,X,"0.1.0"); t("只新增 → 次版本 0.2.0", d.next==="0.2.0"&&d.added.includes("E101"), d.next);
+const Y=JSON.parse(JSON.stringify(D)); Y.characters[0]=Y.characters[0].replace("|384.01|","|383.01|");
+d=C.diff(D,Y,"0.1.0"); t("改出生年份 → 主版本 1.0.0", d.next==="1.0.0"&&d.canon[0].indexOf("born")>-1, d.canon.join());
+const Z=JSON.parse(JSON.stringify(D)); Z.events[16]=Z.events[16].replace("别上铜针","别上一枚铜针");
+d=C.diff(D,Z,"0.1.0"); t("只改描述 → 修订 0.1.1", d.next==="0.1.1", d.next);
+["novel","comic","game","drama"].forEach(f=>{ const o=C.adapt(D,"M01",f); t("改编导出 "+f+" 非空且含 E017", o.length>200&&o.includes("E017")); });
+const n=C.adapt(D,"M04","novel"); t("小说章纲章数 = 主线事件数", (n.match(/^第\d+章/mg)||[]).length===D.events.filter(l=>l.endsWith("|M04")).length);
+const m9=C.adapt(C.withBugs(D),"M09","drama"); t("导出按时间排序（E901 在 E097 之前）", m9.indexOf("E901")<m9.indexOf("E097"));
+const W=C.parse(D); t("每条主线 ≥ 6 个事件", Object.keys(W.mainlines).every(id=>W.events.filter(e=>e.line===id).length>=6));
+t("每个角色成长弧三段（两个 →）", Object.values(W.characters).every(c=>(c.arc.match(/→/g)||[]).length===2));
+const files=[]; (function walk(p){ for(const f of fs.readdirSync(p)){ if(["node_modules",".venv","out",".git","screenshots"].includes(f)) continue; const q=path.join(p,f); fs.statSync(q).isDirectory()?walk(q):files.push(q);} })(path.join(__dirname,".."));
+const leak=files.filter(f=>/\.(js|html|md|py|css|json|svg)$/.test(f) && !/(core\.test\.js|_result\.json)$/.test(f)).filter(f=>{ const s=fs.readFileSync(f,"utf8"); return /1[3-9]\d{9}|@163\.com|微信号/.test(s.replace(/data:image[^"]+/g,"")); });
+t("仓库文件无手机号 / 163 邮箱 / 微信号", leak.length===0, leak.join());
+res.forEach(x=>console.log((x.ok?"PASS ":"FAIL ")+x.n+(x.info!==""?"  · "+x.info:""))); const pass=res.filter(x=>x.ok).length; console.log(pass+"/"+res.length);
+fs.writeFileSync(path.join(__dirname,"core_result.json"),JSON.stringify({pass,total:res.length,res},null,1)); process.exit(pass===res.length?0:1);
